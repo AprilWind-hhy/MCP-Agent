@@ -6,5 +6,6 @@ langchain-community
 dashscope
 langchain-mcp-adapters
 langchain-core
+langchain
 fastapi
 uvicorn

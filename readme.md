@@ -103,7 +103,15 @@ python api_server.py
 
 #### 聊天接口
 - 地址：`/chat`
+
+  ```
+  http://localhost:8000/docs  # 交互式 API 文档
+  http://localhost:8000/redoc  # 另一种格式的文档
+  在文档中可以直接测试 /chat 接口的功能。
+  ```
+
 - 方法：`POST`
+
 - 请求体：
   ```json
   {
@@ -111,14 +119,10 @@ python api_server.py
     "thread_id": "user123"  // 可选，用于会话跟踪
   }
   ```
+  
 - 响应示例：
-  ```json
-  {
-    "content": "🌍 Shenzhen, CN\n🌡 温度: 28°C\n💧 湿度: 65%\n🌬 风速: 3.0 m/s\n🌤 天气: 多云",
-    "status": "success",
-    "error": null
-  }
-  ```
+  ![1](./pic/1.jpg)
+  ![2](./pic/2.jpg)
 
 ### 3. 工具服务单独运行（可选）
 可单独启动某个工具服务进行调试：
@@ -155,10 +159,8 @@ python write_server.py
 4. 重启客户端或 API 服务，新工具将自动被 Agent 识别
 
 ## 注意事项
-- `.env` 文件包含敏感信息，请勿提交至代码仓库
 - 工具服务需与客户端在同一网络环境下运行
 - 部分工具（如天气查询）依赖外部 API，需确保网络通畅
-- 高并发场景下建议使用进程管理工具（如 Supervisor）维护服务
 
 ## 故障排除
 - **工具调用失败**：检查 `servers_config.json` 配置是否正确，工具服务是否正常运行

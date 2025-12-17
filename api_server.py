@@ -11,6 +11,7 @@ from pydantic import BaseModel
 
 from dotenv import load_dotenv
 from langgraph.prebuilt import create_react_agent
+#from langchain.agents import create_agent
 from langchain_community.chat_models import ChatTongyi
 from langchain_mcp_adapters.client import MultiServerMCPClient
 from langgraph.checkpoint.memory import InMemorySaver
@@ -88,7 +89,14 @@ async def lifespan(app: FastAPI):
     logging.info("🧹 MCP 资源已清理")
 
 app = FastAPI(lifespan=lifespan)
-
+@app.get("/")
+async def root():
+    return {
+        "message": "MCP-Agent API 服务已启动",
+        "可用接口": "/chat（POST 请求）",
+        "文档地址": "/docs 或 /redoc"
+    }
+    
 # 允许跨域（方便前端调试）
 app.add_middleware(
     CORSMiddleware,
